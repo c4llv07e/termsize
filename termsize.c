@@ -29,7 +29,7 @@ static void handle_resize(int sig) {
 	for (int j = 2; j <= w.ws_row; ++j) {
 		snprintf(str, sizeof str, "%d", j);
 		slen = strlen(str);
-		printf("\n" "\e[0m" "%d" "\e[0;34m", j);
+		printf("\n" "\033[0m" "%d" "\033[0;34m", j);
 		if (j % 8 == 0 || j == w.ws_row) {
 			for (int x = slen; x < w.ws_col; x += 1) {
 				printf(".");
@@ -41,7 +41,7 @@ static void handle_resize(int sig) {
 			}
 		}
 	}
-	printf("\e[0m");
+	printf("\033[0m");
 	fflush(stdout);
 }
 
